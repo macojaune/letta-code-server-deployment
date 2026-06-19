@@ -33,4 +33,4 @@ RUN set -eux; \
 ENV ENV_NAME="cloud"
 ENV LETTA_RESTORE_ENABLED_CHANNELS="1"
 
-CMD ["sh", "-c", "letta server --env-name \"$ENV_NAME\" --debug"]
+CMD ["sh", "-c", "letta channels install telegram || true; letta server --backend local --channels telegram --env-name \"$ENV_NAME\" --debug"]
